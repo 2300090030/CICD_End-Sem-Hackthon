@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rideshare-depl
+  namespace: rideshare
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rideshare
+  template:
+    metadata:
+      labels:
+        app: rideshare
+    spec:
+      containers:
+        - name: rideshare
+          image: 2300090030/rideshare:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rideshare-svc
+  namespace: rideshare
+spec:
+  type: LoadBalancer
+  selector:
+    app: rideshare
+  ports:
+    - port: 80
+      targetPort: 80

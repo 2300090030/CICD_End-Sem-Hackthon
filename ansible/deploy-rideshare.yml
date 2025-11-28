@@ -1,0 +1,7 @@
+- name: Deploy rideshare to Kubernetes
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Apply rideshare k8s manifest
+      ansible.builtin.shell: kubectl apply -f ../k8s-rideshare.yaml -n rideshare
